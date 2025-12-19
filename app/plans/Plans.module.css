@@ -114,6 +114,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  position: relative;
+  z-index: 2;
 }
 
 @media (max-width: 1024px) {

@@ -60,8 +60,14 @@ export default function TimelinePage() {
         });
 
         if (alive) setRows(data);
-      } catch (e: any) {
-        if (alive) setError(e?.message ?? "Unknown error");
+      } catch (e) {
+        if (alive) {
+          if (e instanceof Error) {
+            setError(e.message);
+          } else {
+            setError("Unknown error");
+          }
+        }
       } finally {
         if (alive) setLoading(false);
       }

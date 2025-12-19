@@ -26,9 +26,7 @@ export async function middleware(request: NextRequest) {
   });
 
   // refresh session (required for SSR auth)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  await supabase.auth.getUser();
 
   // const path = request.nextUrl.pathname;
 

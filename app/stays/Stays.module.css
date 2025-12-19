@@ -137,7 +137,7 @@
   background: var(--foreground);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   position: relative;
-  z-index: 9998;
+  z-index: 1001;
 }
 
 .resultItem {

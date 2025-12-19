@@ -67,8 +67,12 @@ export default function PlansPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error || "Failed to load plans");
       setRows(json.data || []);
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     } finally {
       setLoading(false);
     }
@@ -107,8 +111,12 @@ export default function PlansPage() {
         notes: "",
       }));
       await refresh();
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     }
   }
 
@@ -120,8 +128,12 @@ export default function PlansPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error || "Failed to delete plan");
       await refresh();
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     }
   }
 
@@ -182,7 +194,12 @@ export default function PlansPage() {
                 <select
                   className={s.select}
                   value={form.status}
-                  onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as any }))}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      status: e.target.value as "planned" | "confirmed",
+                    }))
+                  }
                 >
                   <option value="planned">Planned</option>
                   <option value="confirmed">Confirmed</option>
@@ -224,7 +241,14 @@ export default function PlansPage() {
 
         <section className={s.section}>
           <div className={s.tableCard}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 20,
+              }}
+            >
               <h2 className={s.sectionTitle} style={{ marginBottom: 0 }}>
                 Your Plans
               </h2>
