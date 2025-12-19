@@ -162,6 +162,7 @@ export default function PlansPage() {
               <div className={s.formGroup}>
                 <label className={s.label}>Country</label>
                 <CountrySelector
+                  label=""
                   value={form.country_code}
                   onChange={(code) => setForm((f) => ({ ...f, country_code: code }))}
                 />
