@@ -1,0 +1,73 @@
+.row {
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.row:last-child { border-bottom: none; }
+
+.row:hover {
+  background: rgba(99, 102, 241, 0.05);
+  padding-left: 8px;
+}
+
+.dateCol {
+  width: 70px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: 'Sora', sans-serif;
+}
+
+.infoCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cityLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flag { 
+  font-size: 1.2rem;
+  font-variant-emoji: emoji;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.flag svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+.city { 
+  font-weight: 700; 
+  color: var(--text-primary); 
+  font-size: 1.05rem;
+  font-family: 'Sora', sans-serif;
+}
+
+.subLine {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding-left: 32px;
+  font-weight: 500;
+}
+
+.nights {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
