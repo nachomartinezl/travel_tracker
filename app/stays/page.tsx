@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import CountrySelector from "@/components/CountrySelector";
+import Button from "@/components/Button";
+import Input from "@/components/Input";
 import styles from "./Stays.module.css";
 
 type Stay = {
@@ -142,22 +144,21 @@ export default function StaysPage() {
   }
 
   return (
-    <div className={styles.screen}>
-      <div className={styles.container}>
-        <h1 className={styles.title}>Stays</h1>
+    <div className="screen">
+      <div className="container">
+        <h1 className="title">Stays</h1>
 
         {/* Create Stay Section */}
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>Create New Stay</h2>
+        <section>
+          <h2 className="sectionTitle">Create New Stay</h2>
 
-          <div className={styles.formCard}>
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Property</label>
+          <div className="formCard">
+            <div className="formGroup">
+              <label className="label">Property</label>
 
               <div className={styles.propertyInputContainer}>
-                <input
+                <Input
                   type="text"
-                  className={styles.input}
                   placeholder="Search existing or enter new property name"
                   value={query || propertyName}
                   onChange={(e) => {
@@ -220,12 +221,11 @@ export default function StaysPage() {
             </div>
 
             {!selectedPropertyId && (
-              <div className={styles.formGroup}>
-                <label className={styles.label}>Location Details</label>
-                <div className={styles.twoColGrid}>
-                  <input
+              <div className="formGroup">
+                <label className="label">Location Details</label>
+                <div className="twoColGrid">
+                  <Input
                     type="text"
-                    className={styles.input}
                     placeholder="City"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
@@ -235,12 +235,12 @@ export default function StaysPage() {
               </div>
             )}
 
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Stay Dates</label>
+            <div className="formGroup">
+              <label className="label">Stay Dates</label>
               <div className={styles.datePickerContainer}>
                 <div className={styles.dateInputWrapper}>
                   <label className={styles.dateLabel}>Check-in</label>
-                  <input
+                  <Input
                     type="date"
                     className={styles.dateInput}
                     value={checkIn}
@@ -250,7 +250,7 @@ export default function StaysPage() {
                 <div className={styles.dateSeparator}>→</div>
                 <div className={styles.dateInputWrapper}>
                   <label className={styles.dateLabel}>Check-out</label>
-                  <input
+                  <Input
                     type="date"
                     className={styles.dateInput}
                     value={checkOut}
@@ -260,24 +260,24 @@ export default function StaysPage() {
               </div>
             </div>
 
-            {error && <div className={styles.errorMessage}>{error}</div>}
+            {error && <div className="errorMessage">{error}</div>}
 
-            <div className={styles.buttonGroup}>
-              <button className={styles.primaryButton} onClick={createStay} disabled={loading}>
+            <div className="buttonGroup">
+              <Button onClick={createStay} disabled={loading}>
                 {loading ? "Creating..." : "Create Stay"}
-              </button>
-              <button className={styles.secondaryButton} onClick={resetForm} type="button">
+              </Button>
+              <Button variant="secondary" onClick={resetForm} type="button">
                 Cancel
-              </button>
+              </Button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className={styles.divider} />
+        <div className="divider" />
 
         {/* Existing Stays Section */}
-        <div className={styles.section}>
-          <h2 className={styles.sectionTitle}>Your Stays</h2>
+        <section>
+          <h2 className="sectionTitle">Your Stays</h2>
 
           <div className={styles.tableCard}>
             {stays.length === 0 ? (
@@ -347,12 +347,13 @@ export default function StaysPage() {
                             {s.status !== "cancelled" &&
                               s.status !== "completed" &&
                               s.status !== "in_progress" && (
-                                <button
+                                <Button
+                                  variant="delete"
                                   className={styles.cancelButton}
                                   onClick={() => cancelStay(s.stay_id)}
                                 >
                                   Cancel
-                                </button>
+                                </Button>
                               )}
                           </div>
                         </div>
@@ -362,7 +363,7 @@ export default function StaysPage() {
               </>
             )}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );
