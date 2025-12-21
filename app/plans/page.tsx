@@ -274,7 +274,7 @@ export default function PlansPage() {
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.id}>
+                    <tr key={r.id} className={s.planRow}>
                       <td>{r.city}</td>
                       <td>{r.country_code}</td>
                       <td>{r.start_date}</td>

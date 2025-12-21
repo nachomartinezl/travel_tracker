@@ -321,6 +321,7 @@ export default function StaysPage() {
                               month: "short",
                               day: "numeric",
                               year: "numeric",
+                              timeZone: "UTC",
                             })}
                           </div>
 
@@ -330,6 +331,7 @@ export default function StaysPage() {
                               month: "short",
                               day: "numeric",
                               year: "numeric",
+                              timeZone: "UTC",
                             })}
                           </div>
 

@@ -257,6 +257,10 @@
   border-bottom: none;
 }
 
+.planRow {
+  margin-bottom: 10px;
+}
+
 .statusBadge {
   font-size: 0.75rem;
   font-weight: 700;
