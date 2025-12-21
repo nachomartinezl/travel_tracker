@@ -3,7 +3,20 @@ import StatusChip from "./StatusChip";
 import Flag from "./Flag";
 import { formatDateShort, getNights, formatCheckoutDate } from "@/utils/formatting";
 
-export default function TripRow({ data }: { data: any }) {
+type TripRowProps = {
+  data: {
+    source: "stay" | "plan";
+    source_id: string;
+    seq: number;
+    city: string;
+    country_code: string;
+    start_date: string;
+    end_date: string;
+    status: string;
+  };
+};
+
+export default function TripRow({ data }: TripRowProps) {
   const nights = getNights(data.start_date, data.end_date);
   const checkoutDate = formatCheckoutDate(data.end_date);
 

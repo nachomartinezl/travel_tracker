@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import CountrySelector from "@/components/CountrySelector";
+import Button from "@/components/Button";
+import Input from "@/components/Input";
+import Select from "@/components/Select";
 import s from "./Plans.module.css";
 
 type PlanRow = {
@@ -67,8 +70,12 @@ export default function PlansPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error || "Failed to load plans");
       setRows(json.data || []);
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     } finally {
       setLoading(false);
     }
@@ -107,8 +114,12 @@ export default function PlansPage() {
         notes: "",
       }));
       await refresh();
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     }
   }
 
@@ -120,112 +131,125 @@ export default function PlansPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error || "Failed to delete plan");
       await refresh();
-    } catch (e: any) {
-      setErr(e.message || "Unknown error");
+    } catch (e) {
+      if (e instanceof Error) {
+        setErr(e.message);
+      } else {
+        setErr("Unknown error");
+      }
     }
   }
 
   return (
-    <div className={s.screen}>
-      <div className={s.container}>
-        <h1 className={s.title}>Plans</h1>
+    <div className="screen">
+      <div className="container">
+        <h1 className="title">Plans</h1>
 
-        <section className={s.section}>
-          <div className={s.formCard}>
-            <h2 className={s.sectionTitle}>Create Plan</h2>
+        <section>
+          <div className="formCard">
+            <h2 className="sectionTitle">Create Plan</h2>
 
-            {err && <div className={s.errorMessage}>{err}</div>}
+            {err && <div className="errorMessage">{err}</div>}
 
-            <div className={s.twoColGrid}>
-              <div className={s.formGroup}>
-                <label className={s.label}>City</label>
-                <input
-                  className={s.input}
+            <div className="twoColGrid">
+              <div className="formGroup">
+                <label className="label">City</label>
+                <Input
                   value={form.city}
                   onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
                   placeholder="Istanbul"
                 />
               </div>
 
-              <div className={s.formGroup}>
-                <label className={s.label}>Country</label>
+              <div className="formGroup">
+                <label className="label">Country</label>
                 <CountrySelector
+                  label=""
                   value={form.country_code}
                   onChange={(code) => setForm((f) => ({ ...f, country_code: code }))}
                 />
               </div>
             </div>
 
-            <div className={s.threeColGrid}>
-              <div className={s.formGroup}>
-                <label className={s.label}>Start Date</label>
-                <input
-                  className={s.input}
+            <div className="threeColGrid">
+              <div className="formGroup">
+                <label className="label">Start Date</label>
+                <Input
                   type="date"
                   value={form.start_date}
                   onChange={(e) => setForm((f) => ({ ...f, start_date: e.target.value }))}
                 />
               </div>
 
-              <div className={s.formGroup}>
-                <label className={s.label}>End Date</label>
-                <input
-                  className={s.input}
+              <div className="formGroup">
+                <label className="label">End Date</label>
+                <Input
                   type="date"
                   value={form.end_date}
                   onChange={(e) => setForm((f) => ({ ...f, end_date: e.target.value }))}
                 />
               </div>
 
-              <div className={s.formGroup}>
-                <label className={s.label}>Status</label>
-                <select
-                  className={s.select}
+              <div className="formGroup">
+                <label className="label">Status</label>
+                <Select
                   value={form.status}
-                  onChange={(e) => setForm((f) => ({ ...f, status: e.target.value as any }))}
+                  onChange={(e) =>
+                    setForm((f) => ({
+                      ...f,
+                      status: e.target.value as "planned" | "confirmed",
+                    }))
+                  }
                 >
                   <option value="planned">Planned</option>
                   <option value="confirmed">Confirmed</option>
-                </select>
+                </Select>
               </div>
             </div>
 
-            <div className={s.formGroup}>
-              <label className={s.label}>Transportation (Optional)</label>
-              <input
-                className={s.input}
+            <div className="formGroup">
+              <label className="label">Transportation (Optional)</label>
+              <Input
                 value={form.transportation ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, transportation: e.target.value }))}
                 placeholder="flight / train / bus / ferry / etc."
               />
             </div>
 
-            <div className={s.formGroup}>
-              <label className={s.label}>Notes (Optional)</label>
+            <div className="formGroup">
+              <label className="label">Notes (Optional)</label>
               <textarea
-                className={s.textarea}
+                className="textarea"
                 value={form.notes ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                 placeholder="Add any notes about this plan..."
               />
             </div>
 
-            <div className={s.buttonGroup}>
-              <button
-                className={s.primaryButton}
+            <div className="buttonGroup">
+              <Button
                 onClick={createPlan}
                 disabled={!canSubmit || loading}
               >
                 {loading ? "Creating..." : "Create Plan"}
-              </button>
+              </Button>
             </div>
           </div>
         </section>
 
-        <section className={s.section}>
+        <div className="divider" />
+
+        <section>
           <div className={s.tableCard}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h2 className={s.sectionTitle} style={{ marginBottom: 0 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: 20,
+              }}
+            >
+              <h2 className="sectionTitle" style={{ marginBottom: 0 }}>
                 Your Plans
               </h2>
               <div style={{ opacity: 0.6, fontSize: "0.9rem" }}>
@@ -249,7 +273,7 @@ export default function PlansPage() {
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.id}>
+                    <tr key={r.id} className={s.planRow}>
                       <td>{r.city}</td>
                       <td>{r.country_code}</td>
                       <td>{r.start_date}</td>
@@ -262,12 +286,12 @@ export default function PlansPage() {
                       <td>{r.transportation ?? "-"}</td>
                       <td>{r.notes ? r.notes.substring(0, 50) : "-"}</td>
                       <td>
-                        <button
-                          className={s.deleteButton}
+                        <Button
+                          variant="delete"
                           onClick={() => deletePlan(r.id)}
                         >
                           Delete
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ))}

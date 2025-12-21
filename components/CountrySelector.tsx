@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { COUNTRIES } from "@/utils/countries";
 import styles from "./CountrySelector.module.css";
 
@@ -15,18 +15,16 @@ export default function CountrySelector({
 }: CountrySelectorProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [filtered, setFiltered] = useState(COUNTRIES);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedCountry = COUNTRIES.find((c) => c.code === value);
 
-  useEffect(() => {
-    const filtered = COUNTRIES.filter(
+  const filtered = useMemo(() => {
+    return COUNTRIES.filter(
       (c) =>
         c.name.toLowerCase().includes(search.toLowerCase()) ||
         c.code.toLowerCase().includes(search.toLowerCase())
     );
-    setFiltered(filtered);
   }, [search]);
 
   useEffect(() => {
@@ -54,7 +52,9 @@ export default function CountrySelector({
         onClick={() => setOpen(!open)}
       >
         <span className={styles.selectedText}>
-          {selectedCountry ? `${selectedCountry.name} (${selectedCountry.code})` : "Select a country"}
+          {selectedCountry
+            ? `${selectedCountry.name} (${selectedCountry.code})`
+            : "Select a country"}
         </span>
         <span className={styles.chevron}>{open ? "▲" : "▼"}</span>
       </button>

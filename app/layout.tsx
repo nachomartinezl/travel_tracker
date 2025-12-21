@@ -1,3 +1,6 @@
+import Link from "next/link";
+import "./globals.css";
+
 export const metadata = {
   title: "Travel",
   description: "Travel timeline & stays",
@@ -10,22 +13,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif" }}>
-        <nav
-          style={{
-            padding: "12px 20px",
-            borderBottom: "1px solid #ddd",
-            display: "flex",
-            gap: 16,
-          }}
-        >
-          <a href="/">Home</a>
-          <a href="/timeline">Timeline</a>
-          <a href="/stays">Stays</a>
-          <a href="/plans">Plans</a>
+      <body>
+        <nav className="nav">
+          <Link href="/">Home</Link>
+          <Link href="/timeline">Timeline</Link>
+          <Link href="/stays">Stays</Link>
+          <Link href="/plans">Plans</Link>
         </nav>
-
-        <main style={{ padding: 20 }}>{children}</main>
+        <main className="main">{children}</main>
       </body>
     </html>
   );
